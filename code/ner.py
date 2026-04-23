@@ -5,7 +5,7 @@ from gliner import GLiNER
 model = GLiNER.from_pretrained("urchade/gliner_multi-v2.1")
 
 # 2. Lecture du texte
-with open("Corpus.txt", "r", encoding="utf-8") as file:
+with open("../corpus/Corpus.txt", "r", encoding="utf-8") as file:
     lines = file.readlines()
 
 labels = ["Personnage", "Créature", "Lieu"]
@@ -24,29 +24,28 @@ global_offset = 0
 sentence_idx = 1
 entity_id_counter = 1
 
-# 4. Traitement du texte et écriture au format WebAnno TSV 3.3
-with open("output_ner.tsv", "w", encoding="utf-8") as out_file:
+# 4. Traitement et écriture du texte
+with open("../annotations/NER_auto.tsv", "w", encoding="utf-8") as out_file:
     # En-têtes obligatoires pour WebAnno
     out_file.write("#FORMAT=WebAnno TSV 3.3\n")
     out_file.write("#T_SP=de.tudarmstadt.ukp.dkpro.core.api.ner.type.NamedEntity|identifier|value\n\n")
     
     for line in lines:
         line_len = len(line)
-        text = line.strip()
         
         # On ignore les lignes vides, mais on compte leur longueur dans le décalage global (offset)
-        if not text:
+        if not line.strip():
             global_offset += line_len
             continue
             
-        out_file.write(f"#Text={text}\n")
+        out_file.write(f"#Text={line.strip()}\n")
         
         # Extraction des entités avec GLiNER
-        entities = model.predict_entities(text, labels, threshold=0.5)
+        entities = model.predict_entities(line, labels, threshold=0.5)
         
         # Tokenisation
         tokens = []
-        for match in re.finditer(r"\w+(?:['’-]\w+)*|[^\w\s]", text):
+        for match in re.finditer(r"\w+(?:['’-]\w+)*|[^\w\s]", line):
             tokens.append((match.start(), match.end(), match.group()))
             
         # Préparation des entités (calcul des intersections avec les tokens et attribution d'un ID)
@@ -85,7 +84,7 @@ with open("output_ner.tsv", "w", encoding="utf-8") as out_file:
                         token_label = ent['mapped_label']
                     break
             
-            # Écriture de la ligne (attention à la tabulation finale, requise pour WebAnno)
+            # Écriture de la ligne
             out_file.write(f"{sentence_idx}-{token_idx}\t{abs_start}-{abs_end}\t{t_text}\t{token_entity_id}\t{token_label}\t\n")
             token_idx += 1
             
@@ -93,4 +92,4 @@ with open("output_ner.tsv", "w", encoding="utf-8") as out_file:
         sentence_idx += 1
         global_offset += line_len
 
-print("Analyse terminée. Les résultats sont sauvegardés au format WebAnno TSV 3.3 dans le fichier 'output_ner.tsv'.")
+print("Analyse terminée. Les résultats sont sauvegardés au format WebAnno TSV 3.3 dans le fichier 'NER_auto.tsv'.")

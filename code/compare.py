@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.metrics import classification_report, confusion_matrix
 import warnings
-warnings.filterwarnings('ignore') # Désactiver les avertissements inutiles
+warnings.filterwarnings('ignore')
 
 def extract_auto_spans(filepath):
     """
@@ -72,14 +72,14 @@ def evaluate_annotations(man_file, auto_file, is_epithet=False):
                     y_pred_bin.append('EPITHETE' if tag_a != 'O' else 'O')
 
     # ==========================================
-    # AFFICHAGE DES RÉSULTATS (en français pour le rapport)
+    # AFFICHAGE DES RÉSULTATS
     # ==========================================
     if is_epithet:
         print("=== ÉVALUATION DES ÉPITHÈTES ===")
         print("\n1. Détection binaire (Toutes catégories confondues vs EPITHETE)")
         print(classification_report(y_true_bin, y_pred_bin, labels=['EPITHETE']))
         
-        print("\n2. Matrice de confusion détaillée (Comment l'outil voit vos sous-catégories)")
+        print("\n2. Matrice de confusion détaillée (Comment l'outil voit les sous-catégories)")
         unique_tags = list(set(y_true + y_pred) - {'O'})
         cm = confusion_matrix(y_true, y_pred, labels=unique_tags)
         cm_df = pd.DataFrame(cm, index=[f"Manuel {t}" for t in unique_tags], columns=[f"Auto {t}" for t in unique_tags])
@@ -95,8 +95,6 @@ def evaluate_annotations(man_file, auto_file, is_epithet=False):
         cm_df = pd.DataFrame(cm, index=[f"Manuel {t}" for t in unique_tags], columns=[f"Auto {t}" for t in unique_tags])
         print(cm_df)
 
-# Lancer l'évaluation
-# Assurez-vous que les fichiers se trouvent dans le même dossier que le script
-evaluate_annotations('epit_man.tsv', 'epit_auto.tsv', is_epithet=True)
+evaluate_annotations('../annotations/epit_man.tsv', '../annotations/epit_auto.tsv', is_epithet=True)
 print("\n" + "="*50 + "\n")
-evaluate_annotations('NER_man.tsv', 'NER_auto.tsv', is_epithet=False) 
+evaluate_annotations('../annotations/NER_man.tsv', '../annotations/NER_auto.tsv', is_epithet=False) 

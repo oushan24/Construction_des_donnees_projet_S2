@@ -18,7 +18,6 @@ class TokenInfo:
         else:
             epithete_marker, epithete_value = "_", "_"
             
-        # Format WebAnno TSV 3.3 pour les épithètes (5 colonnes + tabulation finale)
         return f"{token_id}\t{self.start}-{self.end}\t{self.token}\t{epithete_marker}\t{epithete_value}\t"
 
 class WebannoTSVWriter:
@@ -86,4 +85,4 @@ def process_epithetes(input_file: str, output_file: str):
     print(f"Fichier sauvegardé au format WebAnno TSV 3.3 : {output_file}")
 
 if __name__ == "__main__":
-    process_epithetes("Corpus.txt", "output_epithetes.tsv")
+    process_epithetes("../corpus/Corpus.txt", "../annotations/epit_auto.tsv")
