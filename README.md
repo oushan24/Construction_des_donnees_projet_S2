@@ -165,8 +165,8 @@ Ce projet met en évidence l'écart entre la complexité sémantique d'un texte 
 | Membre | Contributions |
 |---|---|
 | **Serafima Klimova** | Annotation manuelle des épithètes · Développement du script `compare.py` · Rédaction du compte rendu · Rédaction du README |
-| **Anna Ushmarina** | Développement des scripts pour génération des annotations automatiques `epithetes.py` et `ner.py`· Rédaction du compte rendu |
-| **Anna Sugak** | Annotation manuelle NER · Extraction des fichiers WebAnno TSV 3.3 · Rédaction du compte rendu |
+| **Anna Ushmarina** | Développement des scripts pour génération des annotations automatiques `epithetes.py` et `ner.py`· Rédaction du compte rendu · Création du dépôt Git |
+| **Anna Sugak** | Le choix du corpus · Annotation manuelle NER · Rédaction du compte rendu |
 
 ---
 
