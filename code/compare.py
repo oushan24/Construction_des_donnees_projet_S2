@@ -17,7 +17,7 @@ def extract_auto_spans(filepath):
                 tag = parts[4].strip()
                 # Ignorer les tags vides
                 if tag not in ['_', '*', 'O']:
-                    # Nettoyer les tags des IDs, par exemple PER[24] -> PER
+                    # Nettoyer les tags des IDs
                     tag = tag.split('[')[0].split('|')[0]
                     try:
                         start, end = map(int, offset.split('-'))
@@ -44,7 +44,7 @@ def evaluate_annotations(man_file, auto_file, is_epithet=False):
                 offset = parts[1]
                 tag_m = parts[4].strip()
                 
-                # Nettoyage du tag manuel (WebAnno peut mettre '*' pour les tags vides ou incomplets)
+                # Nettoyage du tag manuel 
                 if tag_m == '_' or tag_m == '*' or ' *[' in tag_m or tag_m.startswith('*'):
                     tag_m = 'O'
                 else:
